@@ -29,7 +29,7 @@ const route = (key = "", l = lang, hash = "") => {
   );
 };
 const anchor = (id) => (home ? "#" + id : route("", lang, "#" + id));
-const file = (f) => prefix + "files/" + f;
+const file = (f) => prefix + "files/" + f + (!offline && f.startsWith("Ayla-Shao-") ? "?v=outreach1" : "");
 const cvfile = () => file("Ayla-Shao-" + lang.toUpperCase() + ".pdf");
 const linkedin = "https://www.linkedin.com/in/ayla-qingshao/",
   email = "qing.shao@skema.edu",
@@ -42,7 +42,7 @@ const title = t("Selected work|Projets choisis|精选作品"),
   about = t("About|Profil|关于我"),
   experience = t("Experience|Expérience|职业经历"),
   awards = t("Recognition|Résultats|学业成绩"),
-  ai = t("AI & automation|IA et automatisation|AI 与自动化"),
+  ai = t("Tools & AI|Outils et IA|工具与 AI"),
   contact = t("CV & contact|CV et contact|简历与联系");
 const skills = t(
   "Mandarin (Native) · English (TOEIC 915) · French (A2, actively improving)|Mandarin (langue maternelle) · Anglais (TOEIC 915) · Français (A2, en progression)|中文（母语） · 英语（TOEIC 915） · 法语（A2，持续学习中）",
@@ -71,7 +71,7 @@ const jobs = [
     "11.2026 — " + t("Present|Aujourd’hui|至今"),
     "QualiTaTi",
     "European business development intern|Stagiaire en développement commercial, Europe|欧洲市场拓展实习生",
-    "I segmented 150+ prospects in France, the UK and the Nordics by purchasing cycle, budget fit and privacy requirements. I tracked weekly progress from first contact to demo.|J’ai classé plus de 150 prospects en France, au Royaume-Uni et dans les pays nordiques selon le calendrier d’achat, le budget et les exigences de confidentialité. Chaque semaine, je suivais le passage du premier contact à la démo.|按采购周期、预算匹配度与隐私要求为法国、英国及北欧的 150 多家潜在客户分层，每周跟踪从初次接触到产品演示的进展。",
+    "I built a private web app to manage 150+ European prospects. I designed the sales funnel, set follow-up dates and tracked replies and demos. I review each personalized cold email before the system sends it on schedule.|J’ai créé une application web privée pour gérer plus de 150 prospects en Europe. J’ai défini les étapes de prospection et suivi les relances, les réponses et les démos. Je valide chaque e-mail personnalisé avant son envoi automatique à la date prévue.|我为自己搭建了 QualiTaTi 专属销售工作台，管理 150 多条欧洲潜客线索。我设计了从首触到演示的销售漏斗，设置跟进日期，跟踪有效回复和演示进度。个性化开发邮件经我逐封审核后，由系统按计划自动发送。",
   ],
   [
     "10 — 11.2026",
@@ -96,7 +96,7 @@ function jobList() {
   return jobs
     .map(
       ([date, company, role, copy]) =>
-        `<article class="job"><time>${date}</time><div><h3>${company}</h3><span>${t(role)}</span></div><p>${t(copy)}</p></article>`,
+        `<article class="job"><time>${date}</time><div><h3>${company}</h3><span>${t(role)}</span></div><p>${t(copy)}${company === "QualiTaTi" ? `<br><a class="link" href="#case3">${t("Explore my sales workspace ↑|Découvrir mon outil de prospection ↑|查看我的销售工作台 ↑")}</a>` : ""}</p></article>`,
     )
     .join("");
 }
@@ -114,6 +114,7 @@ function nav() {
 }
 function hero() {
   return `<section class="hero wrap" id="home"><div><div class="kicker">${focus}</div><h1>Ayla <em>Shao</em></h1><p class="lead">${bio}</p>
+<a class="toolline" href="#skills">Excel · Power BI · SQL · ${t("AI workflows|Automatisation avec l’IA|AI 工作流")} ↘</a>
 <div class="status"><strong>${start}</strong><span>${terms}</span><span>${t("Seeking FP&A, financial analysis or business analytics roles|Contrôle de gestion, analyse financière ou business analytics|求职方向 · 财务计划与分析、财务分析、商业分析")}</span></div>
 <div class="actions"><a class="btn fill" href="#projects">${t("View projects|Voir les projets|查看作品")} <span>↘</span></a>${cvbutton}${connect}</div></div>
 <figure><canvas id="art" width="1440" height="1160" aria-hidden="true"></canvas><figcaption><span>FIG. 01</span> ${t("Margin landscape|Relief des marges|利润曲面")} <span>01 — 12</span></figcaption></figure></section>`;
@@ -185,7 +186,8 @@ function recognition() {
   return `<section id="recognition" class="wrap split"><div><h2>${awards}</h2><p>SKEMA Business School · Capstone</p></div><div class="grades"><div>${t("Written research report|Rapport de recherche écrit|书面研究报告")}<b>95<small>/100</small></b></div><div>${t("Final presentation|Soutenance finale|最终展示")}<b>100<small>/100</small></b></div><div>TOEIC Listening & Reading<b>915<small>/990</small></b></div></div></section>`;
 }
 function profile() {
-  return `<section class="wrap split" id="about"><div><h2>${about}</h2></div><div><h3>${t("From Shanghai to the French Riviera|De Shanghai à la Côte d’Azur|从上海到法国蔚蓝海岸")}</h3><p>${t("Four years in fashion retail taught me to look for what a margin hides. A freight charge, a delivery delay or a change in product mix can each change the answer. At SKEMA, I’m building on that experience through corporate finance and audit.|Quatre ans dans le prêt-à-porter m’ont appris à décomposer une marge. Un coût de transport, un retard ou une évolution du mix produit peuvent changer le diagnostic. À SKEMA, j’approfondis ces questions en finance d’entreprise et en audit.|在服装零售行业工作的四年里，我学会了从一笔运费、一次交期延误或一次产品组合变化追溯毛利波动的原因。现在我在 SKEMA 继续学习公司金融和审计。")}</p><p><b>SKEMA Business School</b><br>Global BBA · Corporate Finance · ${t("Expected July 2028|Diplôme prévu en juillet 2028|预计 2028 年 7 月毕业")}</p><p><b>Shanghai Business School</b><br>${t("Associate degree in International Business|Diplôme en commerce international (cycle court)|国际商务专科")} · 2022</p><p id="skills">${skills}</p></div></section><section id="experience" class="wrap block"><h2>${experience}</h2>${jobList()}</section>`;
+  return `<section class="wrap split" id="about"><div><h2>${about}</h2></div><div><h3>${t("From Shanghai to the French Riviera|De Shanghai à la Côte d’Azur|从上海到法国蔚蓝海岸")}</h3><p>${t("Four years in fashion retail taught me to look for what a margin hides. A freight charge, a delivery delay or a change in product mix can each change the answer. At SKEMA, I’m building on that experience through corporate finance and audit.|Quatre ans dans le prêt-à-porter m’ont appris à décomposer une marge. Un coût de transport, un retard ou une évolution du mix produit peuvent changer le diagnostic. À SKEMA, j’approfondis ces questions en finance d’entreprise et en audit.|在服装零售行业工作的四年里，我学会了从一笔运费、一次交期延误或一次产品组合变化追溯毛利波动的原因。现在我在 SKEMA 继续学习公司金融和审计。")}</p><p>${t("Soon after moving to France, I joined|Dès mon arrivée en France, j’ai rejoint|刚到法国，我就加入了 Sophia Antipolis 校区的金融社团")} <a class="society" href="https://www.skema.edu/en/associations/skema-finance">SKEMA Finance</a>${t(" on the Sophia Antipolis campus to meet other students interested in finance.| sur le campus de Sophia Antipolis pour rencontrer d’autres étudiants passionnés de finance.|。这是我主动融入当地校园生活的第一步。")}</p>
+  <p>${t("I learn fastest when I have a real problem to solve. When I needed to keep track of more than 150 prospects, I taught myself how to build a web app with AI. Now I can see who needs a follow-up, what we discussed and when to reach out again.|J’apprends vite quand j’ai un problème concret à résoudre. Pour suivre plus de 150 prospects, j’ai appris à créer une application web avec l’aide de l’IA. J’y retrouve les échanges passés, les personnes à relancer et les prochaines échéances.|我学新工具最快的时候，是手上有个具体问题要解决。面对 150 多条潜客线索，我自学了如何借助 AI 搭建网页工作台。现在打开一条记录，就知道上次聊了什么、下一步找谁、什么时候跟进。")}</p><p><b>SKEMA Business School</b><br>Global BBA · Corporate Finance · ${t("Expected July 2028|Diplôme prévu en juillet 2028|预计 2028 年 7 月毕业")}</p><p><b>Shanghai Business School</b><br>${t("Associate degree in International Business|Diplôme en commerce international (cycle court)|国际商务专科")} · 2022</p><p>${skills}</p></div></section><section id="experience" class="wrap block"><h2>${experience}</h2>${jobList()}</section>`;
 }
 function footer() {
   return `<footer id="contact"><div class="wrap"><h2>${contact}</h2><a class="mail" href="mailto:${email}">${email} ↗</a><div class="actions">${cvbutton}<a class="link" href="${route("cv")}">${t("All CVs|Tous les CV|所有简历")} →</a>${connect}<a class="link" href="${github}">GitHub ↗</a></div><div class="fine">© 2026 Ayla Shao <a href="#top">${t("Back to top|Haut de page|回到顶部")} ↑</a></div></div></footer>`;
@@ -246,11 +248,14 @@ function work() {
     ],
     [
       "data research",
-      t("B2B prospecting|Prospection B2B|B2B 客户分层"),
+      t("QualiTaTi · Sales workspace|QualiTaTi · Outil de prospection|QualiTaTi · 个人销售工作台"),
       "150+",
-      "Prospects researched|Prospects étudiés|潜在客户研究",
-      "Who is ready for a demo?|À qui proposer une démo ?|哪些客户可以安排演示？",
-      `<p>${t("I mapped procurement cycles, budget fit and privacy review requirements. In this example each confirmed criterion earns one point. L02 has budget and privacy clearance but no procurement window, so the next call should establish timing.|J’ai étudié les cycles d’achat, les budgets et les exigences de confidentialité. Dans cet exemple, chaque critère confirmé vaut un point. Pour L02, le budget et la confidentialité sont validés. Il reste à préciser le calendrier d’achat.|我按采购周期、预算匹配与隐私要求对客户分层。模拟规则中，每确认一项记一分。L02 已确认预算和隐私条件，下次沟通应先问清采购窗口。")}</p>${mini(
+      "European prospects|Prospects en Europe|欧洲潜客线索",
+      "How I built my own sales pipeline|Comment j’ai construit mon outil de suivi commercial|我如何搭建自己的线索漏斗与跟进系统",
+      `<p>${t("I built a private web app for my work at QualiTaTi. For each lead, I wanted to see our last exchange, the next action and its due date in one place. I used AI to help build the workflow and set the rules for each stage myself.|J’ai créé une application web privée pour mon travail chez QualiTaTi. Pour chaque prospect, je voulais voir le dernier échange, la prochaine action et sa date au même endroit. J’ai utilisé l’IA pour construire le processus et défini moi-même les règles de chaque étape.|我为自己在 QualiTaTi 的外联工作搭建了一个私人网页工作台。打开一条线索，就能看到上次沟通、下一步行动和跟进日期。我自己设计漏斗和各阶段的判断规则，用 AI 辅助搭建工作流。")}</p>
+        <p>${t("The workflow prepares a personalized cold email from a verified source and a relevant use case. I review each draft before automatic, scheduled delivery. I track bounced messages and automatic replies separately so they don’t inflate the number of interested prospects.|À partir d’une source vérifiée et d’un cas d’usage pertinent, l’outil prépare un premier e-mail personnalisé. Je relis et valide chaque brouillon avant l’envoi automatique programmé. Je distingue les erreurs de livraison et les réponses automatiques des marques d’intérêt.|工作流结合已核实的资料和适合对方的使用场景生成个性化开发邮件。我逐封审核通过后，系统按计划自动发送。退信和自动回复分开记录，避免把它们算作有效回复。")}</p>
+        ${outreachExample()}
+        <p>${t("I also prioritize leads by budget, purchasing window and privacy requirements. In this illustrative scorecard, L02 still needs a purchase date before I propose a demo.|Je classe aussi les prospects selon le budget, le calendrier d’achat et les exigences de confidentialité. Dans cet exemple fictif, je dois encore préciser la date d’achat de L02 avant de proposer une démo.|我还按预算、采购周期和隐私要求安排跟进优先级。以下为模拟评分示例，L02 尚未确定采购时间，下一步应先确认采购窗口。")}</p>${mini(
         ["ID", "Score|Note|得分", "Action|Suite|处理"],
         [
           ["L01", "3/3", "Demo|Démo|演示"],
@@ -288,6 +293,56 @@ function work() {
 function mini(headers, rows) {
   return `<table><thead><tr>${headers.map((x) => `<th>${t(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => "<tr>" + r.map((x) => "<td>" + t(x) + "</td>").join("") + "</tr>").join("")}</tbody></table>`;
 }
+function outreachExample() {
+  const steps = [
+    [
+      'Qualify|Qualifier|筛选',
+      'Research team · L04|Équipe de recherche · L04|研究团队 · L04',
+      'The team is recruiting interview participants. I check the source and record a potential use case before drafting a message.|L’équipe recrute des participants pour des entretiens. Je vérifie la source et précise le cas d’usage avant de rédiger un message.|团队正在招募访谈对象。我先核对信息来源，记录对方可能需要的访谈场景，再准备联系。',
+    ],
+    [
+      'First contact|Premier contact|首次触达',
+      'Draft for review|Brouillon à relire|待审核草稿',
+      '“I saw that your team is recruiting for a new interview study. Would it help to see how to test the interview guide with a small pilot first?”|« Votre équipe recrute des participants pour une étude. Souhaitez-vous voir comment tester le guide d’entretien auprès d’un petit groupe ? »|“看到贵团队正在为新研究招募访谈对象。您是否想了解如何先用一小组受访者测试访谈提纲？”',
+    ],
+    [
+      'Follow-up|Relance|跟进',
+      'Day 3 · No reply|J+3 · Sans réponse|第 3 天 · 暂无回复',
+      'I check for replies and delivery failures before following up. A bounce sends the address back for verification. An automatic reply stays out of the response count.|Je vérifie les réponses et les échecs de livraison avant toute relance. Une adresse rejetée doit être vérifiée. Les réponses automatiques sont comptées à part.|跟进前先核对收件情况。退信要重新核实地址，自动回复单独统计，不计入有效回复。',
+    ],
+    [
+      'Demo|Démo|演示',
+      'Reply received · Timing to confirm|Réponse reçue · Calendrier à préciser|收到有效回复 · 待确认时间',
+      'The team asks about a pilot. I record the question and propose a short demo. I track a booking separately from a completed demo.|L’équipe demande un essai. Je note sa question et propose une courte démo. Je distingue les rendez-vous pris des démonstrations réalisées.|团队询问如何试用。我记录具体问题，提议安排简短演示，分开跟踪已预约和已完成的演示。',
+    ],
+  ];
+  return `<div class="outreach">
+    <div class="kicker">${t('Fictional example · One lead|Exemple fictif · Un prospect|模拟演示 · 一条线索')}</div>
+    <div class="steps">${steps.map(([label], i) =>
+      `<button type="button" aria-pressed="${i === 0}" data-step="${i}"><span>0${i+1}</span> ${t(label)}</button>`).join("")}</div>
+    <div aria-live="polite">${steps.map(([, title, body], i) =>
+      `<div data-panel="${i}" ${i ? "hidden" : ""}><b>${t(title)}</b><p>${t(body)}</p></div>`).join("")}</div>
+  </div>`;
+}
+function skillsInPractice() {
+  const examples = [
+    ["Excel", file("forecast.xlsx"),
+      "I model monthly sales and costs, then compare operating profit with budget. Change the price or product mix in the workbook to see the variance.|Je modélise les ventes et les coûts mensuels, puis je compare le résultat au budget. Dans le classeur, modifiez le prix ou le mix produit pour voir l’écart.|我用 Excel 做月度收入和成本预测，拆解营业利润与预算的差异。修改底稿里的价格或产品组合，就能看到偏差如何变化。",
+      "Download the model ↓|Télécharger le modèle ↓|下载预测模型 ↓"],
+    ["Power BI", anchor("experience"),
+      "At Groupe Beaumanoir, I built dashboards to track landed costs and delivery milestones across 10 suppliers and more than 110 styles per season.|Chez Groupe Beaumanoir, j’ai créé des tableaux de bord pour suivre les coûts de revient et les délais de 10 fournisseurs, sur plus de 110 modèles par saison.|在 Groupe Beaumanoir，我用 Power BI 搭建看板，跟踪 10 家供应商、每季 110 多款商品的到岸成本和交付节点。",
+      "View retail experience ↑|Voir mon expérience en distribution ↑|查看零售经历 ↑"],
+    ["SQL", "#case1",
+      "I used a window function to flag duplicate invoices in 100,000 simulated orders. After combining three checks and removing overlaps, 1,200 orders needed review.|Sur 100 000 commandes simulées, j’ai repéré les doublons avec une fonction de fenêtrage. Après rapprochement de trois contrôles, il restait 1 200 commandes à examiner.|我用 SQL 窗口函数识别重复发票。对 10 万条模拟订单执行三项检查，合并重叠结果后得到 1,200 条待复核订单。",
+      "Inspect the SQL ↑|Voir les requêtes SQL ↑|查看 SQL 规则 ↑"],
+    [t("AI workflows|Automatisation avec l’IA|AI 工作流"), "#case3",
+      "I design my own workflows with AI, from turning screenshots into searchable notes to building a sales workspace. I define the business rules, test the output and decide what needs my approval.|Je conçois mes propres outils avec l’IA, de l’archivage de captures d’écran à la gestion de ma prospection. Je définis les règles, teste les résultats et choisis les étapes à valider moi-même.|我会自己用 AI 搭建工作流，从把截图整理成可检索的笔记，到开发销售工作台。业务规则由我制定，我会测试结果，并决定哪些步骤必须由我确认。",
+      "Try the sales workflow ↑|Explorer la prospection ↑|体验销售流程 ↑"],
+  ];
+  return `<div class="practice" id="skills">${examples.map(([name,href,desc,label]) =>
+    `<article><h3>${name}</h3><p>${t(desc)}</p><a class="link" href="${href}">${t(label)}</a></article>`).join("")}</div>
+    <div class="privacy"><strong>${t("Data protection & review|Protection des données et validation|数据保护与人工复核")}</strong><p>${t("I keep real contact lists, correspondence and internal reports out of my portfolio. The sales demo uses fictional records. In my own workflow, I check the source, recipient and message before approving a scheduled email.|Je garde les listes de contacts, les échanges et les rapports internes confidentiels. La démonstration utilise des données fictives. Avant de valider un envoi programmé, je vérifie la source, le destinataire et le message.|公开演示使用虚构线索，真实联系人、邮件往来和内部报告均不公开。实际外联时，我会核对信息来源、收件人和邮件正文，审核通过后才允许系统按计划发送。")}</p></div>`;
+}
 function automation() {
   const cards = [
     [
@@ -321,7 +376,7 @@ function automation() {
       "Batches → Rates → Review|Lots → Taux → Contrôle|批次 → 指标 → 复检",
     ],
   ];
-  return `<section id="automation" class="wrap block"><h2>${ai}</h2>${cards
+  return `<section id="automation" class="wrap block"><h2>${t("Tools & AI workflows|Outils et automatisation|分析工具与 AI 工作流")}</h2>${skillsInPractice()}${cards
     .map(
       ([n, s, b, f], i) =>
         `<details class="tool"><summary><h3>${n}</h3><span>${t(s)}</span></summary><p>${t(b)}</p><div class="flow">${t(f)}</div>${
@@ -399,16 +454,31 @@ function boot() {
         );
       }),
   );
+  all(".outreach [data-step]").forEach((button) => {
+    button.onclick = () => {
+      const area = button.closest(".outreach");
+      area.querySelectorAll("[data-step]").forEach((item) =>
+        item.setAttribute("aria-pressed", item === button));
+      area.querySelectorAll("[data-panel]").forEach((panel) =>
+        panel.hidden = panel.dataset.panel !== button.dataset.step);
+    };
+  });
   landscape();
   if (page === "lab") activateLab();
-  window.addEventListener("hashchange", () => {
-    const el = document.getElementById(location.hash.slice(1));
+  function showCase(hash) {
+    const el = document.getElementById(hash.slice(1));
     if (el?.closest("details")) {
       const d = el.closest("details");
       if (d.hidden) document.querySelector('[data-filter=""]').click();
       d.open = true;
       el.scrollIntoView();
     }
+  }
+  window.addEventListener("hashchange", () => showCase(location.hash));
+  all('a[href^="#case"]').forEach((a) => {
+    a.addEventListener("click", () => {
+      if (location.hash === a.hash) showCase(a.hash);
+    });
   });
   const hash = location.hash.slice(1);
   if (hash && document.getElementById(hash)) {

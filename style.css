@@ -1330,3 +1330,52 @@ select {
     padding: 7px 3px;
   }
 }
+
+.outreach {
+  margin: 24px 0;
+  background: #e8ebdf;
+  border-radius: 5px;
+  padding: clamp(16px, 3vw, 32px);
+}
+.outreach .steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 18px 0 24px;
+  border: 1px solid #aebdaf;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.steps button {
+  text-align: left;
+  padding: 13px;
+  font-size: 15px;
+}
+.steps button span {
+  display: block;
+  font: 12px monospace;
+  margin-bottom: 5px;
+}
+.steps button[aria-pressed=true] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.steps button:focus-visible {outline-offset: -4px}
+.outreach p {margin: 6px 0 0}
+@media (max-width: 650px) {
+  .outreach .steps {grid-template-columns: repeat(2, 1fr)}
+  .steps button {padding: 10px 8px; font-size: 14px}
+}
+.toolline {display:inline-block;font-size:15px;line-height:1.55;font-weight:600;letter-spacing:-.01em}
+.practice {display:grid;grid-template-columns:1fr 1fr;gap:26px 7%;margin:36px 0}
+.practice article {display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid var(--rule);padding-top:25px}
+.practice p {margin:12px 0}
+.practice .link {font-size:15px;margin-top:auto}
+.privacy {border-left:3px solid var(--orange);padding-left:22px;margin:12px 0 36px}
+.privacy p {margin:5px 0 0;max-width:84ch}
+@media (max-width:680px) {
+  .practice {grid-template-columns:1fr;gap:18px}
+  .toolline {font-size:14px}
+  .privacy {padding-left:15px}
+}
+
+.society {text-decoration:underline;text-underline-offset:3px}
