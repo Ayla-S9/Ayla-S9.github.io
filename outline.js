@@ -14,9 +14,9 @@ function directory(){
 }
 function directoryEvents(){
  const toggle=document.querySelector("#toggle"),nav=document.querySelector("#menu");
- let keepFrame;
+ let keepFrame,finish;
  function set(open,save=false){
-  cancelAnimationFrame(keepFrame);
+  cancelAnimationFrame(keepFrame);clearTimeout(finish);
   if(save && window.scrollY>15){
    const parts=[...document.querySelectorAll("main section, main article, main details, main h2, main .detail p, main .board, main .bridge, footer")];
    const first=parts.filter(el=>el.getClientRects().length&&el.getBoundingClientRect().bottom>70)
@@ -29,12 +29,14 @@ function directoryEvents(){
      if(performance.now()<until)keepFrame=requestAnimationFrame(hold);
     }
     keepFrame=requestAnimationFrame(hold);
+    finish=setTimeout(hold,400);
    }
   }
   document.body.classList.toggle("docked",open);
   nav.inert=!open;
   nav.setAttribute("aria-hidden",String(!open));
   toggle.setAttribute("aria-expanded",String(open));
+  toggle.title=open?say("Collapse contents","收起目录"):say("Expand contents","展开目录");
   if(save)try{localStorage.setItem("ayla-outline",open?"open":"closed")}catch{}
  }
  let preference;
@@ -47,7 +49,7 @@ function directoryEvents(){
    set(false,true);toggle.focus();
   }
  });
- for(const type of ["wheel","touchstart","pointerdown","keydown"])window.addEventListener(type,()=>cancelAnimationFrame(keepFrame),{passive:true});
+ for(const type of ["wheel","touchstart","pointerdown","keydown"])window.addEventListener(type,()=>{cancelAnimationFrame(keepFrame);clearTimeout(finish)},{passive:true});
  const anchors=[...nav.querySelectorAll('a[href^="#"]')].map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(x=>x[1]);
  let last=null;
  function mark(){
