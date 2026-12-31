@@ -439,16 +439,34 @@ html{scroll-padding-top:0}#menu{scroll-margin:0}#menu .branch a{line-height:1.45
 }
 @media(prefers-reduced-motion:reduce){main,footer,#menu,.docked #menu{transition:none}}
 
-.hero.wrap .identity{margin-top:0;margin-bottom:clamp(20px,2vw,30px)}
-.hero .positioning{font:450 clamp(25px,2.25vw,36px)/1.21 var(--serif);letter-spacing:-.03em;color:var(--ink);margin:0 0 18px}
-.hero .positioning span{display:block}
-.hero .positioning span:last-child{font-style:italic}
-html:lang(zh) .hero .positioning{line-height:1.42;letter-spacing:.025em}
-html:lang(zh) .hero .positioning span:last-child{font-style:normal}
-.hero .credentials,.hero .explore{font-size:clamp(14px,1.08vw,16px);line-height:1.55}
-.hero .credentials{color:var(--ink);font-weight:550;margin:0;text-wrap:balance}
-.hero .explore{display:inline-block;color:var(--sub);margin-top:5px;font-style:italic}
-html:lang(zh) .hero .explore{font-style:normal}
+/* Home introduction */
+.hero.wrap>div:first-child{container-type:inline-size}
+.hero.wrap .identity{margin:0 0 clamp(22px,5.5cqw,30px)}
+.hero.wrap .identity h1{font-size:clamp(25px,15.4cqw,92px);letter-spacing:-.052em}
+.hero.wrap .identity h1 em{font:inherit;margin:0}
+.hero.wrap .positioning{
+  margin:0 0 clamp(14px,3.8cqw,20px);
+  font:400 clamp(18px,6.45cqw,34px)/1.23 var(--serif);
+  letter-spacing:-.024em;color:var(--ink)
+}
+.hero .positioning span{display:block;font:inherit}
+html:lang(zh) .hero.wrap .positioning{font-size:clamp(17px,5.5cqw,28px);line-height:1.45;letter-spacing:.035em}
+.hero.wrap .credentials,.hero.wrap .explore{
+  font-size:clamp(13.5px,3.22cqw,15px);line-height:1.5;
+  font-style:normal;letter-spacing:-.008em
+}
+.hero.wrap .credentials{margin:0;color:var(--ink);font-weight:550;text-wrap:pretty}
+.hero.wrap .explore{display:inline-block;margin-top:4px;color:var(--sub)}
+.hero .explore span{color:#ae482a;margin-left:2px}
 .hero .explore:hover{color:#a63c21}
-.hero .status{margin:24px 0}
-@container content (max-width:420px){.hero .positioning{font-size:clamp(17px,6.2cqw,25px)}}
+.hero.wrap .status{
+  border-top:1px solid var(--rule);margin:clamp(18px,4.6cqw,26px) 0 22px;
+  padding:17px 0 0 17px;font-size:clamp(15px,3.55cqw,17px);line-height:1.42
+}
+.hero.wrap .status:before{top:calc(17px + .45em)}
+.hero.wrap .status strong{font-weight:650}
+.hero.wrap .status span{font-size:clamp(13px,3.2cqw,15px);line-height:1.48;margin-top:4px}
+@container (max-width:305px){
+  .hero.wrap .positioning{font-size:clamp(15px,7.5cqw,21px)}
+  .hero.wrap .credentials,.hero.wrap .explore{font-size:13px}
+}
