@@ -113,7 +113,7 @@ function nav() {
   return `<header><div class="wrap bar"><a class="logo" href="${route()}"><img src="${prefix}mark.svg" width="31" height="31" alt="">Ayla Shao</a><nav id="menu">${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join("")}</nav><div class="langs">${langs.map((l, i) => `<a lang="${l}" data-lang="${l}" href="${route(home ? "" : page, l)}" aria-current="${lang === l}">${["EN", "FR", "中"][i]}</a>`).join("")}</div><button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div></header>`;
 }
 function hero() {
-  return `<section class="hero wrap" id="home"><div><div class="kicker">${focus}</div><h1>Ayla <em>Shao</em></h1><p class="lead">${bio}</p>
+  return `<section class="hero wrap" id="home"><div><div class="kicker">${focus}</div><div class="identity"><img width="241" height="241" src="${prefix}ayla.jpg" alt="${t('Portrait of Ayla Shao|Portrait d’Ayla Shao|邵晴个人照')}"><h1>Ayla <em>Shao</em></h1></div><p class="lead">${bio}</p>
 <a class="toolline" href="#skills">Excel · Power BI · SQL · ${t("AI workflows|Automatisation avec l’IA|AI 工作流")} ↘</a>
 <div class="status"><strong>${start}</strong><span>${terms}</span><span>${t("Seeking FP&A, financial analysis or business analytics roles|Contrôle de gestion, analyse financière ou business analytics|求职方向 · 财务计划与分析、财务分析、商业分析")}</span></div>
 <div class="actions"><a class="btn fill" href="#projects">${t("View projects|Voir les projets|查看作品")} <span>↘</span></a>${cvbutton}${connect}</div></div>
@@ -181,6 +181,16 @@ function landscape() {
     }
     g.stroke();
   }
+}
+function recommendation() {
+  const subject = t("Request for Ayla Shao’s recommendation letter|Demande de lettre de recommandation – Ayla Shao|索取邵晴的推荐信");
+  return `<section class="wrap split" id="recommendation">
+    <div><h2>${t("Recommendation|Recommandation|推荐信")}</h2>
+    <p>Groupe Beaumanoir · <time datetime="2026-08-21">${t("21 Aug 2026|21 août 2026|2026 年 8 月 21 日")}</time></p></div>
+    <div><p class="kicker">${t("From my managers’ letter|Extrait de la lettre de mes responsables|推荐信原文节选")}</p>
+    <blockquote lang="en">“Driven by a strong inquisitive spirit and sharp analytical thinking, Ayla never settles for routine execution.”</blockquote>
+    <p>${t("My managers highlighted how I helped French buyers and local suppliers resolve issues, then trained new colleagues in Shanghai after a training programme in Singapore.|Mes responsables soulignent mon rôle de liaison entre les équipes achats en France et les fournisseurs locaux, ainsi que la formation de nouveaux collègues à Shanghai après mon séjour de formation à Singapour.|两位主管在信中特别提到，我如何协调法国买手和本地供应商解决问题，以及在新加坡受训后，如何回到上海带教新同事。")}</p>
+    <a class="link" href="mailto:${email}?subject=${encodeURIComponent(subject)}">${t("Request the full letter|Demander la lettre complète|邮件索取完整推荐信")} ↗</a></div></section>`;
 }
 function recognition() {
   return `<section id="recognition" class="wrap split"><div><h2>${awards}</h2><p>SKEMA Business School · Capstone</p></div><div class="grades"><div>${t("Written research report|Rapport de recherche écrit|书面研究报告")}<b>95<small>/100</small></b></div><div>${t("Final presentation|Soutenance finale|最终展示")}<b>100<small>/100</small></b></div><div>TOEIC Listening & Reading<b>915<small>/990</small></b></div></div></section>`;
@@ -422,11 +432,11 @@ function boot() {
     nav() +
     "<main>" +
     (home
-      ? hero() + work() + profile() + automation() + recognition()
+      ? hero() + work() + profile() + automation() + recognition() + recommendation()
       : page === "projects"
         ? work() + automation()
         : page === "cv"
-          ? cv()
+          ? cv() + recommendation()
           : lab()) +
     "</main>" +
     footer();
@@ -494,3 +504,4 @@ function boot() {
   );
 }
 boot();
+
