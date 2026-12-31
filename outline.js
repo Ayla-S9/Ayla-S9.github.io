@@ -14,7 +14,23 @@ function directory(){
 }
 function directoryEvents(){
  const toggle=document.querySelector("#toggle"),nav=document.querySelector("#menu");
+ let keepFrame;
  function set(open,save=false){
+  cancelAnimationFrame(keepFrame);
+  if(save && window.scrollY>15){
+   const parts=[...document.querySelectorAll("main section, main article, main details, main h2, main .detail p, main .board, main .bridge, footer")];
+   const first=parts.filter(el=>el.getClientRects().length&&el.getBoundingClientRect().bottom>70)
+    .sort((a,b)=>Math.abs(a.getBoundingClientRect().top-105)-Math.abs(b.getBoundingClientRect().top-105))[0];
+   if(first){
+    const y=first.getBoundingClientRect().top,until=performance.now()+280;
+    function hold(){
+     const delta=first.getBoundingClientRect().top-y;
+     if(Math.abs(delta)>0.5)window.scrollBy({top:delta,behavior:"instant"});
+     if(performance.now()<until)keepFrame=requestAnimationFrame(hold);
+    }
+    keepFrame=requestAnimationFrame(hold);
+   }
+  }
   document.body.classList.toggle("docked",open);
   nav.inert=!open;
   nav.setAttribute("aria-hidden",String(!open));
@@ -31,6 +47,7 @@ function directoryEvents(){
    set(false,true);toggle.focus();
   }
  });
+ for(const type of ["wheel","touchstart","pointerdown","keydown"])window.addEventListener(type,()=>cancelAnimationFrame(keepFrame),{passive:true});
  const anchors=[...nav.querySelectorAll('a[href^="#"]')].map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(x=>x[1]);
  let last=null;
  function mark(){
