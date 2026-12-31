@@ -1278,3 +1278,55 @@ select {
     padding: 0 12px;
   }
 }
+@media print {
+  .lab .board .results {
+    break-inside: auto;
+  }
+  .lab #monthly {
+    break-before: page;
+  }
+  .lab #monthly th,
+  .lab #monthly td {
+    padding: 4px 2px;
+  }
+  .lab #monthly summary {
+    font-weight: bold;
+    font-size: 17px;
+  }
+  .lab #more[open] {
+    display: contents;
+  }
+  .lab .board aside {
+    padding: 16px;
+  }
+  .lab .roles {
+    margin: 0;
+  }
+  .lab .roles button {
+    padding: 3px 0;
+  }
+  #water div {
+    flex-direction: row-reverse;
+    padding: 4px;
+    border-bottom: 1px solid var(--rule);
+  }
+  #water span,
+  #water small {
+    font-size: 12px;
+  }
+  .lab .line select {
+    appearance: none;
+    padding: 3px;
+  }
+  .lab h1 {
+    margin-top: 16px;
+  }
+  .lab .note,
+  .lab table {
+    font-size: 13px;
+  }
+  .lab .board td,
+  .lab .board th {
+    padding: 7px 3px;
+  }
+}
