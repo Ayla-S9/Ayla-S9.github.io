@@ -1,0 +1,4 @@
+supplier,inspected,defective,on_time,shipments,defect_rate,on_time_rate
+A,400,8,19,20,0.02,0.95
+B,200,10,16,20,0.05,0.8
+C,600,12,29,30,0.02,0.9666666666666667
