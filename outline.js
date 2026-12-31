@@ -19,17 +19,19 @@ function directoryEvents(){
   cancelAnimationFrame(keepFrame);clearTimeout(finish);
   if(save && window.scrollY>15){
    const parts=[...document.querySelectorAll("main section, main article, main details, main h2, main .detail p, main .board, main .bridge, footer")];
-   const first=parts.filter(el=>el.getClientRects().length&&el.getBoundingClientRect().bottom>70)
+   const jumpTarget=document.getElementById(location.hash.slice(1));
+   const anchored=jumpTarget && jumpTarget.getBoundingClientRect().top>=60 && jumpTarget.getBoundingClientRect().top<innerHeight*0.75;
+   const first=anchored?jumpTarget:parts.filter(el=>el.getClientRects().length&&el.getBoundingClientRect().bottom>70)
     .sort((a,b)=>Math.abs(a.getBoundingClientRect().top-105)-Math.abs(b.getBoundingClientRect().top-105))[0];
    if(first){
-    const y=first.getBoundingClientRect().top,until=performance.now()+280;
+    const y=anchored?100:first.getBoundingClientRect().top,until=performance.now()+280;
     function hold(){
      const delta=first.getBoundingClientRect().top-y;
      if(Math.abs(delta)>0.5)window.scrollBy({top:delta,behavior:"instant"});
      if(performance.now()<until)keepFrame=requestAnimationFrame(hold);
     }
     keepFrame=requestAnimationFrame(hold);
-    finish=setTimeout(hold,400);
+    finish=setTimeout(()=>{if(anchored)first.scrollIntoView({block:"start",behavior:"instant"});else hold()},460);
    }
   }
   document.body.classList.toggle("docked",open);
