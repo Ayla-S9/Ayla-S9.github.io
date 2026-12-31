@@ -64,8 +64,7 @@ const down =
   '<svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.4"><path d="M8 1v10m-4-4 4 4 4-4M2 11v3h12v-3"/></svg>';
 const cvbutton = `<a class="btn" href="${cvfile()}" download>${dl} ${down}</a>`;
 const connect = `<a class="link" href="${linkedin}">LinkedIn ↗</a>`;
-const caseLink = (f, label) =>
-  `<a class="link" href="${file(f)}" download>${label} ↓</a>`;
+const caseLink = linkFile;
 const jobs = [
   [
     "11.2026 — " + t("Present|Aujourd’hui|至今"),
@@ -100,87 +99,12 @@ function jobList() {
     )
     .join("");
 }
-function nav() {
-  const links = [
-    [anchor("about"), about],
-    [anchor("experience"), experience],
-    [home ? "#projects" : route("projects"), title],
-    [route("lab"), "Business Lab"],
-    [anchor("automation"), ai],
-    [anchor("recognition"), awards],
-    [route("cv"), contact],
-  ];
-  return `<header><div class="wrap bar"><a class="logo" href="${route()}"><img src="${prefix}mark.svg" width="31" height="31" alt="">Ayla Shao</a><nav id="menu">${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join("")}</nav><div class="langs">${langs.map((l, i) => `<a lang="${l}" data-lang="${l}" href="${route(home ? "" : page, l)}" aria-current="${lang === l}">${["EN", "中"][i]}</a>`).join("")}</div><button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div></header>`;
-}
 function hero() {
   return `<section class="hero wrap" id="home"><div><div class="kicker">${focus}</div><div class="identity"><img width="241" height="241" src="${prefix}ayla.jpg" alt="${t('Portrait of Ayla Shao|Portrait d’Ayla Shao|邵晴个人照')}"><h1>Ayla <em>Shao</em></h1></div><p class="lead">${bio}</p>
 <a class="toolline" href="#skills">Excel · Power BI · SQL · ${t("AI workflows|Automatisation avec l’IA|AI 工作流")} ↘</a>
 <div class="status"><strong>${start}</strong><span>${terms}</span><span>${t("Seeking FP&A, financial analysis or business analytics roles|Contrôle de gestion, analyse financière ou business analytics|求职方向 · 财务计划与分析、财务分析、商业分析")}</span></div>
 <div class="actions"><a class="btn fill" href="#projects">${t("View projects|Voir les projets|查看作品")} <span>↘</span></a>${cvbutton}${connect}</div></div>
-<figure><canvas id="art" width="1440" height="1160" aria-hidden="true"></canvas><figcaption><span>FIG. 01</span> ${t("Margin landscape|Relief des marges|利润曲面")} <span>01 — 12</span></figcaption></figure></section>`;
-}
-function landscape() {
-  const el = document.querySelector("#art");
-  if (!el) return;
-  const g = el.getContext("2d");
-  if (!g) return;
-  g.scale(2, 2);
-  const ink = "#0b473e",
-    paper = "#f8f6ef";
-  const line = (x, y, a, b) => {
-    g.beginPath();
-    g.moveTo(x, y);
-    g.lineTo(a, b);
-    g.stroke();
-  };
-  g.lineWidth = 0.6;
-  g.strokeStyle = "#c2cdc1";
-  for (let i = 0; i < 13; i++) line(54 + i * 51, 48, 54 + i * 51, 526);
-  for (let i = 0; i < 10; i++) line(54, 48 + i * 53, 666, 48 + i * 53);
-  g.strokeStyle = ink;
-  for (const x of [54, 666])
-    for (const y of [48, 525]) {
-      line(x - 6, y, x + 6, y);
-      line(x, y - 6, x, y + 6);
-    }
-  g.fillStyle = "#ed633d";
-  g.beginPath();
-  g.arc(499, 151, 88, 0, Math.PI * 2);
-  g.fill();
-  const peak = (x, y) => Math.exp(-x * x - y * y);
-  const pt = (u, v) => [
-    16 + 524 * u + 180 * v,
-    249 -
-      70 * u +
-      296 * v -
-      230 * peak((u - 0.64) * 4.9, (v - 0.32) * 2.7) -
-      109 * peak((u - 0.22) * 6, (v - 0.68) * 3.2) +
-      58 * Math.sin(u * 7.5 + v * 5) * Math.sin(Math.PI * u) -
-      70 * peak((u - 0.93) * 6, (v - 0.95) * 5),
-  ];
-  g.lineWidth = 1.18;
-  const count = innerWidth < 600 ? 68 : 104;
-  for (let j = 0; j <= count; j++) {
-    let v = j / count;
-    g.beginPath();
-    for (let i = 0; i <= 200; i++) {
-      let [x, y] = pt(i / 200, v);
-      i ? g.lineTo(x, y) : g.moveTo(x, y);
-    }
-    g.strokeStyle = ink;
-    g.stroke();
-    g.lineTo(...pt(1, v + 1.1 / count));
-    for (let i = 200; i >= 0; i--) g.lineTo(...pt(i / 200, v + 1.1 / count));
-    g.closePath();
-    g.fillStyle = paper;
-    g.fill();
-    g.beginPath();
-    for (let i = 0; i <= 200; i++) {
-      let p = pt(i / 200, v);
-      i ? g.lineTo(...p) : g.moveTo(...p);
-    }
-    g.stroke();
-  }
+${highlight()}</section>`;
 }
 function recommendation() {
   const subject = t("Request for Ayla Shao’s recommendation letter|Demande de lettre de recommandation – Ayla Shao|索取邵晴的推荐信");
@@ -203,7 +127,7 @@ function footer() {
   return `<footer id="contact"><div class="wrap"><h2>${contact}</h2><a class="mail" href="mailto:${email}">${email} ↗</a><div class="actions">${cvbutton}<a class="link" href="${route("cv")}">${t("All CVs|Tous les CV|所有简历")} →</a>${connect}<a class="link" href="${github}">GitHub ↗</a></div><div class="fine">© 2026 Ayla Shao <a href="#top">${t("Back to top|Haut de page|回到顶部")} ↑</a></div></div></footer>`;
 }
 function cv() {
-  return `<section class="wrap block"><h1>${contact}</h1><p class="lead">${start}<br>${terms}</p><div class="cvgrid">${langs.map((l, i) => `<div><h3>${["English", "中文"][i]}</h3><div class="actions"><a href="${file("Ayla-Shao-" + l.toUpperCase() + ".pdf")}" class="link">PDF ↗</a>${caseLink("Ayla-Shao-" + l.toUpperCase() + ".pdf", dl)}</div></div>`).join("")}</div><p>${skills}</p><div class="actions"><a class="link" href="mailto:${email}">${email} ↗</a>${connect}</div></section>`;
+  return `<section class="wrap block" id="cv"><h1>${contact}</h1><p class="lead">${start}<br>${terms}</p><div class="cvgrid">${langs.map((l, i) => `<div><h3>${["English", "中文"][i]}</h3><div class="actions"><a href="${file("Ayla-Shao-" + l.toUpperCase() + ".pdf")}" class="link">PDF ↗</a>${caseLink("Ayla-Shao-" + l.toUpperCase() + ".pdf", dl)}</div></div>`).join("")}</div><p>${skills}</p><div class="actions"><a class="link" href="mailto:${email}">${email} ↗</a>${connect}</div></section>`;
 }
 function danone() {
   return `<div class="research" id="danone"><div class="kicker">${t("Public accounts · FY 2025|Comptes publiés · 2025|公开财报 · 2025 财年")}</div><h3>${t("Danone grew on a like-for-like basis. Why did reported sales fall?|Pourquoi les ventes publiées de Danone ont-elles reculé malgré la croissance en données comparables ?|达能同口径销售增长，为什么报表收入却下降？")}</h3>
@@ -296,9 +220,9 @@ function work() {
     ],
   ];
   return `<section class="wrap block" id="projects"><div class="sectionhead"><h2>${title}</h2><div class="filters">${["All|Tout|全部", "Finance|Finance|金融", "Analytics|Analyse|数据分析", "Research|Études|商业研究"].map((l, i) => `<button data-filter="${["", "finance", "data", "research"][i]}" aria-pressed="${i === 0}">${t(l)}</button>`).join("")}</div></div>
- <article class="feature" data-type="data finance"><div><div class="kicker">${t("Interactive model · Simulation|Modèle interactif · Simulation|交互模型 · 模拟数据")}</div><h3>Business <em>Lab</em></h3><p>${t("Can a 3% price increase cover a 5% rise in unit costs? Test the trade-off across 12 months, from customer mix to operating profit.|Une hausse de prix de 3 % suffit-elle face à une hausse des coûts unitaires de 5 % ? Testez l’effet sur le résultat des 12 prochains mois.|提价 3% 能否抵消单位成本上涨 5%？调整产品、渠道和区域占比，查看未来 12 个月的营业利润。")}</p><a class="btn" href="${route("lab")}">${t("Open the lab|Ouvrir le modèle|进入经营模拟")} ↗</a></div>
- <div class="preview"><div class="fine">${t("Operating profit|Résultat opérationnel|营业利润")} <span>€M</span></div><div class="bars">${[20, 19.2, 20.18].map((n, i) => `<div><b>${n.toFixed(2)}</b><i style="height:${n * 6}px"></i>${i ? "+ " + (i + 2) + "%" : t("Budget|Budget|预算")}</div>`).join("")}</div><small>${t("Price change · Volume −2% and unit cost +5% in both scenarios|Prix · Volume −2 % et coût unitaire +5 % dans les deux scénarios|两种调价情景均假设销量 −2%、单位成本 +5%")}</small></div></article>
- <div class="cases">${projects.map(([type, name, n, sub, q, body], i) => `<details data-type="${type}" id="case${i}"><summary><div class="kicker">${name}</div><div class="stat">${n}</div><small>${t(sub)}</small><h3>${t(q)}</h3></summary><div class="detail">${body}${i > 1 ? `<div>${caseLink("audit.zip", t("Reproduce · Python + SQL|Reproduire · Python + SQL|复现数据 · Python + SQL"))}</div>` : ""}</div></details>`).join("")}</div></section>`;
+ ${home?`<a class="labshortcut" data-type="data finance" href="${route("lab")}"><strong>Business Lab</strong><span>${say("Test pricing, volume and costs","调整价格、销量和成本")} →</span></a>`:` <article class="feature" data-type="data finance"><div><div class="kicker">${t("Interactive model · Simulation|Modèle interactif · Simulation|交互模型 · 模拟数据")}</div><h3>Business <em>Lab</em></h3><p>${t("Can a 3% price increase cover a 5% rise in unit costs? Test the trade-off across 12 months, from customer mix to operating profit.|Une hausse de prix de 3 % suffit-elle face à une hausse des coûts unitaires de 5 % ? Testez l’effet sur le résultat des 12 prochains mois.|提价 3% 能否抵消单位成本上涨 5%？调整产品、渠道和区域占比，查看未来 12 个月的营业利润。")}</p><a class="btn" href="${route("lab")}">${t("Open the lab|Ouvrir le modèle|进入经营模拟")} ↗</a></div>
+ <div class="preview"><div class="fine">${t("Operating profit|Résultat opérationnel|营业利润")} <span>€M</span></div><div class="bars">${[20, 19.2, 20.18].map((n, i) => `<div><b>${n.toFixed(2)}</b><i style="height:${n * 6}px"></i>${i ? "+ " + (i + 2) + "%" : t("Budget|Budget|预算")}</div>`).join("")}</div><small>${t("Price change · Volume −2% and unit cost +5% in both scenarios|Prix · Volume −2 % et coût unitaire +5 % dans les deux scénarios|两种调价情景均假设销量 −2%、单位成本 +5%")}</small></div></article>`}
+ <div class="cases">${projects.map(([type, name, n, sub, q, body], i) => `<details data-type="${type}" id="case${i}"><summary><div class="kicker">${name}</div><div class="stat">${n}</div><small>${t(sub)}</small><h3>${t(q)}</h3></summary><div class="detail">${body}${i > 1 ? `<div>${caseLink("audit.zip", t("Python + SQL|Python + SQL|Python + SQL"))}</div>` : ""}</div></details>`).join("")}</div></section>`;
 }
 function mini(headers, rows) {
   return `<table><thead><tr>${headers.map((x) => `<th>${t(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => "<tr>" + r.map((x) => "<td>" + t(x) + "</td>").join("") + "</tr>").join("")}</tbody></table>`;
@@ -350,7 +274,7 @@ function skillsInPractice() {
       "Try the sales workflow ↑|Explorer la prospection ↑|体验销售流程 ↑"],
   ];
   return `<div class="practice" id="skills">${examples.map(([name,href,desc,label]) =>
-    `<article><h3>${name}</h3><p>${t(desc)}</p><a class="link" href="${href}">${t(label)}</a></article>`).join("")}</div>
+    `<article><h3>${name}</h3><p>${t(desc)}</p>${name==="Excel"?caseLink("forecast.xlsx","Excel"):`<a class="link" href="${href}">${t(label)}</a>`}</article>`).join("")}</div>
     <div class="privacy"><strong>${t("Data protection & review|Protection des données et validation|数据保护与人工复核")}</strong><p>${t("I keep real contact lists, correspondence and internal reports out of my portfolio. The sales demo uses fictional records. In my own workflow, I check the source, recipient and message before approving a scheduled email.|Je garde les listes de contacts, les échanges et les rapports internes confidentiels. La démonstration utilise des données fictives. Avant de valider un envoi programmé, je vérifie la source, le destinataire et le message.|公开演示使用虚构线索，真实联系人、邮件往来和内部报告均不公开。实际外联时，我会核对信息来源、收件人和邮件正文，审核通过后才允许系统按计划发送。")}</p></div>`;
 }
 function automation() {
@@ -429,7 +353,7 @@ function boot() {
   document.documentElement.lang = lang;
   document.title = `Ayla Shao — ${home ? focus : page === "lab" ? "Business Lab" : page === "cv" ? contact : title}`;
   document.body.innerHTML =
-    nav() +
+    directory() +
     "<main>" +
     (home
       ? hero() + work() + profile() + automation() + recognition() + recommendation()
@@ -442,17 +366,7 @@ function boot() {
     footer();
   const $ = (s) => document.querySelector(s),
     all = (s) => [...document.querySelectorAll(s)];
-  $("#toggle").onclick = () => {
-    let open = $("#menu").classList.toggle("open");
-    $("#toggle").setAttribute("aria-expanded", open);
-  };
-  $("#menu").onclick = () => {
-    if ($("#menu").classList.contains("open")) $("#toggle").click();
-  };
-  document.onkeydown = (e) => {
-    if (e.key === "Escape" && $("#menu").classList.contains("open"))
-      $("#toggle").click();
-  };
+  directoryEvents();
   all("[data-filter]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -490,7 +404,8 @@ function boot() {
       document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});
     }
   }
-  landscape();
+  chart();
+  setupReader();
   if (page === "lab") activateLab();
   function showCase(hash) {
     const el = document.getElementById(hash.slice(1));

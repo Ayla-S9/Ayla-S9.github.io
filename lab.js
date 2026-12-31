@@ -87,7 +87,7 @@ let state = [...initial],
 function lab() {
   const range = (i) =>
     `<label class="control"><span>${t(labels[i])}</span><output id="o${i}" for="r${i}"></output><input type="range" min="${bounds[i][0]}" max="${bounds[i][1]}" value="${state[i]}" id="r${i}"></label>`;
-  return `<section class="wrap lab"><div class="kicker">${t("Operating model · Simulated data · €M|Modèle de gestion · Données simulées · M€|经营模型 · 模拟数据 · 百万欧元")}</div><h1>Business <em>Lab</em></h1>
+  return `<section class="wrap lab" id="lab"><div class="kicker">${t("Operating model · Simulated data · €M|Modèle de gestion · Données simulées · M€|经营模型 · 模拟数据 · 百万欧元")}</div><h1>Business <em>Lab</em></h1>
  <div class="roles">${["FP&A", "Commercial Finance|Finance commerciale|商业财务", "Business Analytics|Analyse commerciale|商业分析"].map((s, i) => `<button data-role="${i}">${t(s)}</button>`).join("")}</div>
  <div class="board"><aside><div class="fine">${t("Assumptions|Hypothèses|调整假设")}<button id="reset">${t("Reset|Réinitialiser|重置")} ↺</button></div>${[0, 1, 2].map(range).join("")}
  <details id="more"><summary>${t("Mix, channels & FX|Mix, canaux et change|组合、渠道与汇率")}</summary>${[3, 4, 5, 6].map(range).join("")}</details></aside>
@@ -162,8 +162,7 @@ function activateLab() {
     );
     window.print();
   };
-  labEl("export").onclick = () => {
-    const rows = [
+  getForecastRows = () => [
       [
         "Month",
         "Status",
@@ -190,7 +189,9 @@ function activateLab() {
         r.margin,
         ...(r.closed ? r.prior : state),
       ]),
-    ];
+    ].map(row=>row.map(x=>typeof x==="number"?+x.toFixed(6):x));
+  labEl("export").onclick = () => {
+    const rows = getForecastRows();
     const url = URL.createObjectURL(
       new Blob(
         [
