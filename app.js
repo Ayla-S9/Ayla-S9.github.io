@@ -473,6 +473,23 @@ function boot() {
         panel.hidden = panel.dataset.panel !== button.dataset.step);
     };
   });
+  if (!offline) {
+    for (const l of langs) {
+      const links=all('a[href*="files/Ayla-Shao-'+l.toUpperCase()+'.pdf"]');
+      if(!links.length) continue;
+      const live="https://rdhrayzbutamiluajotm.supabase.co/functions/v1/cv?lang="+l;
+      const sync=async()=>{
+        const status=await fetch(live+"&status=1",{cache:"no-store"}).then(r=>r.ok?r.text():"unknown").catch(()=>"unknown");
+        for (const link of links) {
+          link.href=status==="original"?file("Ayla-Shao-"+l.toUpperCase()+".pdf"):live+(link.hasAttribute("download")?"&download=1":"");
+        }
+      };
+      for (const link of links) link.href=live+(link.hasAttribute("download")?"&download=1":"");
+      sync();
+      window.addEventListener("pageshow",e=>{if(e.persisted)sync()});
+      document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});
+    }
+  }
   landscape();
   if (page === "lab") activateLab();
   function showCase(hash) {

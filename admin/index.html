@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://rdhrayzbutamiluajotm.supabase.co; object-src 'none'; frame-src blob: 'self'; base-uri 'none'; form-action 'none'">
+<title>简历管理 · Ayla Shao</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="admin.css"><script defer src="admin.js"></script></head>
+<body><header><a href="../"><img src="../mark.svg" alt="" width="31"> Ayla Shao</a><a href="../cv/?lang=zh" target="_blank" rel="noopener">查看网站 ↗</a><button hidden id="exit">退出</button></header>
+<main><section id="login"><small>AYLA SHAO　/　PRIVATE</small><h1>简历管理</h1>
+<form id="signin"><label>管理邮箱<input required type="email" id="email" autocomplete="username"></label>
+<label id="passlabel"><span>密码</span><input id="pass" type="password" required autocomplete="current-password"></label>
+<label id="codebox" hidden>一次性激活码<input id="code" autocomplete="one-time-code" maxlength="32"></label><button class="primary" id="enter">登录</button><button type="button" id="mode">首次使用，设置密码</button></form></section>
+<p id="msg" role="status"></p>
+<section hidden id="desk"><small>PORTFOLIO　/　CV</small><h1>我的简历</h1>
+<div class="bar"><button id="en">英文 EN</button><button id="zh">中文 ZH</button></div>
+<article><small>●　网站正在使用</small><h2 id="current"></h2><a id="online" target="_blank" rel="noopener">查看公开版 ↗</a></article>
+<section class="upload"><h2>上传新版本</h2><p>仅你可见，发布后才会更新网站。支持 5 MB 以内的 PDF。</p>
+<form id="upload"><input aria-label="选择文件" type="file" id="pdf" accept="application/pdf,.pdf" required>
+<input aria-label="版本名称" id="label" required maxlength="100" placeholder="版本名称，如 4 月 · FP&A"><button class="primary">保存草稿</button></form></section>
+<h2>全部版本</h2><div id="rows"></div></section>
+<dialog id="viewer"><div class="bar"><strong id="title"></strong><button id="close">关闭</button></div><iframe title="简历预览"></iframe>
+<p id="warning">发布后所有访客都能下载这份简历。请先核对联系方式。</p><button id="publish" class="primary">确认发布</button></dialog>
+</main></body></html>
