@@ -438,3 +438,17 @@ html{scroll-padding-top:0}#menu{scroll-margin:0}#menu .branch a{line-height:1.45
  }
 }
 @media(prefers-reduced-motion:reduce){main,footer,#menu,.docked #menu{transition:none}}
+
+.hero.wrap .identity{margin-top:0;margin-bottom:clamp(20px,2vw,30px)}
+.hero .positioning{font:450 clamp(25px,2.25vw,36px)/1.21 var(--serif);letter-spacing:-.03em;color:var(--ink);margin:0 0 18px}
+.hero .positioning span{display:block}
+.hero .positioning span:last-child{font-style:italic}
+html:lang(zh) .hero .positioning{line-height:1.42;letter-spacing:.025em}
+html:lang(zh) .hero .positioning span:last-child{font-style:normal}
+.hero .credentials,.hero .explore{font-size:clamp(14px,1.08vw,16px);line-height:1.55}
+.hero .credentials{color:var(--ink);font-weight:550;margin:0;text-wrap:balance}
+.hero .explore{display:inline-block;color:var(--sub);margin-top:5px;font-style:italic}
+html:lang(zh) .hero .explore{font-style:normal}
+.hero .explore:hover{color:#a63c21}
+.hero .status{margin:24px 0}
+@container content (max-width:420px){.hero .positioning{font-size:clamp(17px,6.2cqw,25px)}}
