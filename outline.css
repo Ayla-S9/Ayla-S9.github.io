@@ -1,4 +1,4 @@
-#menu[hidden],#shade[hidden]{display:none!important}
+#menu[hidden]{display:none!important}
 :root{--head:68px;--rail:224px}
 html{scroll-padding-top:calc(var(--head) + 12px)}
 body .bar{height:var(--head);gap:22px;width:94%;max-width:none}
@@ -12,8 +12,8 @@ body .bar{height:var(--head);gap:22px;width:94%;max-width:none}
 #menu .branch>div a{font-size:13px;font-weight:450;color:#476159;padding:7px 9px}
 #menu a:hover,#menu .branch a:hover{color:#ab4221}
 #menu a[aria-current],#menu .branch a[aria-current]{background:#dfe8df;color:#103d33;font-weight:650}
-#shade{position:fixed;inset:var(--head) 0 0;background:#0d302d55;z-index:3}
-body.drawer,body:has(#reader[open]){overflow:hidden}
+
+body:has(#reader[open]){overflow:hidden}
 .docked main,.docked footer{margin-left:var(--rail)}
 .docked .wrap:not(.bar){width:min(91%,1280px)}
 .docked #recommendation h2{font-size:clamp(28px,2.7vw,46px)}
@@ -70,8 +70,371 @@ body.drawer,body:has(#reader[open]){overflow:hidden}
 #reader td button[aria-pressed=true]{background:#ffebd4;box-shadow:inset 0 0 0 2px #de663d;color:#783318}
 .formula{padding:9px 12px;font:14px/1.5 ui-monospace,monospace;background:#eff2ec;overflow-wrap:anywhere;max-height:12dvh;overflow:auto}
 @media(min-width:740px){#reader .formula+.dataframe tr>:first-child{width:54px;min-width:54px;box-sizing:border-box}#reader .formula+.dataframe tr>:nth-child(2){position:sticky;left:54px;z-index:1}#reader .formula+.dataframe thead tr>:nth-child(2){z-index:3}}
-@media(max-width:1050px){.hero.wrap{grid-template-columns:minmax(0,1fr);gap:32px}.hero.wrap .lead{max-width:62ch}.hero.wrap .identity{max-width:540px}}
+@media(max-width:900px){.hero.wrap{grid-template-columns:minmax(0,1fr);gap:32px}.hero.wrap .lead{max-width:62ch}.hero.wrap .identity{max-width:540px}}
 @media(max-width:600px){:root{--head:60px}.bar #toggle span{display:none}.bar .logo{font-size:18px;padding-left:12px}body .bar{gap:12px;width:90%}.readbar,.readerBody{padding:12px}.tabs{padding:0 12px}.readout{font-size:12px}#months button{font-size:10px;height:128px}#spot{padding:20px 16px}.spotlinks{font-size:13px}#reader table{font-size:13px}}
-@media print{#menu,#shade,#reader,.filepair{display:none!important}.docked main,.docked footer{margin:0}}
+@media print{#menu,#reader,.filepair{display:none!important}.docked main,.docked footer{margin:0}}
 
-html{scroll-padding-top:0}#menu{scroll-margin:0}#menu .branch a{line-height:1.45}#menu a{font-size:14px}#spot .spothead span{font-size:12px}.chartkey{display:flex;gap:15px;margin-top:16px;font-size:12px;color:#dce7df}.chartkey span:before{content:"";display:inline-block;width:10px;height:9px;background:#609d87;margin-right:6px}.chartkey span+span:before{background:#accaba}#months{margin-top:0}#reader .dataframe .band td[colspan]{position:static} .drawer #menu{width:min(85vw,285px)}.drawer #menu a{padding-block:11px}
+html{scroll-padding-top:0}#menu{scroll-margin:0}#menu .branch a{line-height:1.45}#menu a{font-size:14px}#spot .spothead span{font-size:12px}.chartkey{display:flex;gap:15px;margin-top:16px;font-size:12px;color:#dce7df}.chartkey span:before{content:"";display:inline-block;width:10px;height:9px;background:#609d87;margin-right:6px}.chartkey span+span:before{background:#accaba}#months{margin-top:0}#reader .dataframe .band td[colspan]{position:static} 
+
+@media screen{
+ :root{--rail:clamp(182px,20vw,224px)}
+ main,footer{container:content / inline-size;min-width:0;margin-left:0}
+ #menu{transform:translateX(-100%);visibility:hidden;transition:transform .23s ease,visibility 0s .23s}
+ .docked #menu{visibility:visible;transform:none;transition:transform .23s ease}
+ main,footer{transition:margin-left .23s ease}
+ body.docked main,body.docked footer{margin-left:var(--rail)}
+ .docked .wrap:not(.bar){width:min(90%,1280px)}
+ #toggle[aria-expanded=true]{color:#a63c21}
+ #menu a{overflow-wrap:anywhere}
+ main :is(.detail,.practice,.job,.split,.board,.feature,.cases,.lab,.results,.outreach) > *{min-width:0}
+ main .wrap,footer .wrap{overflow-wrap:anywhere}
+ main table{max-width:100%}
+ .wrap .detail pre{display:block;max-width:100%;overflow:auto}
+
+ @container content (max-width:850px){
+  .hero,
+  .split,
+  .feature,
+  .job,
+  .cvgrid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .hero {
+    padding: 50px 0 36px;
+  }
+  .hero h1 {
+    font-size: min(19.2cqw, 118px);
+    margin: 29px 0 16px;
+  }
+  .hero .lead {
+    width: 100%;
+    max-width: 55ch;
+  }
+  .hero figure {
+    margin: 28px auto 0;
+    width: min(100%, 520px);
+  }
+  .feature {
+    gap: 34px;
+    padding: 7%;
+  }
+  .bar {
+    height: 65px;
+    gap: 13px;
+  }
+  .block,
+  .split {
+    padding: 48px 0;
+  }
+  .cvgrid {
+    gap: 25px;
+  }
+  .job div {
+    margin: 13px 0;
+  }
+  .job h3 {
+    font-size: 26px;
+  }
+  .job {
+    padding: 20px 0;
+  }
+  .grades b {
+    font-size: 36px;
+  }
+  .filters {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .status {
+    margin: 22px 0;
+  }
+  .btn {
+    height: 46px;
+  }
+  .sectionhead {
+    gap: 12px;
+  }
+  .cases {
+    grid-template-columns: 1fr;
+  }
+  .tool h3 {
+    font-size: 23px;
+  }
+  .tool span {
+    font-size: 12px;
+  }
+  .flow {
+    letter-spacing: 0.02em;
+  }
+  h2 {
+    margin-bottom: 24px;
+  }
+  .fine,
+  .kicker,
+  time {
+    font-size: 11px;
+  }
+  .actions {
+    gap: 10px 14px;
+  }
+  td,
+  th {
+    font-size: 13px;
+    padding: 8px 4px;
+  }
+  .logo {
+    font-size: 19px;
+    gap: 7px;
+  }
+  .logo img {
+    width: 26px;
+    height: 26px;
+  }
+  .langs {
+    gap: 1px;
+  }
+  .lang a {
+    padding: 6px 4px;
+  }
+  .hero .actions .link {
+    font-size: 13px;
+  }
+}\n@container content (max-width:480px){
+  .wrap {
+    width: 89%;
+  }
+  .hero .actions {
+    gap: 8px 10px;
+  }
+  .hero .btn {
+    font-size: 13px;
+    padding: 0 11px;
+    gap: 6px;
+  }
+  .hero .lead {
+    font-size: 16px;
+  }
+  .status {
+    font-size: 15px;
+  }
+  .hero figure {
+    margin-top: 18px;
+  }
+  .hero {
+    padding: 42px 0 34px;
+  }
+  .filters {
+    gap: 13px;
+  }
+  .stat {
+    font-size: 51px;
+  }
+  .hero .kicker {
+    letter-spacing: 0.04em;
+  }
+  .hero .kicker:before {
+    width: 18px;
+    margin-right: 8px;
+  }
+  .preview {
+    padding: 5%;
+  }
+  .bar {
+    gap: 8px;
+  }
+  .langs a {
+    padding: 7px 5px;
+  }
+  figcaption {
+    font-size: 9px;
+  }
+  h1 {
+    font-size: 46px;
+  }
+  pre {
+    font-size: 12px;
+  }
+  .link {
+    font-size: 14px;
+  }
+}\n@container content (max-width:980px){
+  .board {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .board aside {
+    padding: 22px;
+  }
+  .lab {
+    padding: 34px 0;
+  }
+  .roles {
+    gap: 15px;
+    font-size: 14px;
+  }
+  .board {
+    margin: 24px 0 40px;
+  }
+  .control {
+    margin: 12px 0;
+    gap: 1px;
+  }
+  .board .fine {
+    margin-bottom: 16px;
+  }
+}\n@container content (max-width:700px){
+  #water {
+    display: block;
+    background: none;
+  }
+  #water div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row-reverse;
+    border-bottom: 1px solid var(--rule);
+    height: 40px;
+  }
+  #water small,
+  #water span {
+    position: static;
+    transform: none;
+  }
+  #water i {
+    left: 36%;
+    right: 27%;
+    top: 42% !important;
+    margin: 0;
+    height: 6px !important;
+    max-width: 45%;
+    width: var(--mobile);
+  }
+  .roles button {
+    line-height: 1.35;
+    flex: 1;
+  }
+  .roles button:first-child {
+    flex: 0.65;
+  }
+  .lab h1 {
+    font-size: clamp(42px, 12cqw, 80px);
+    margin-bottom: 16px;
+  }
+  .roles {
+    gap: 9px;
+    font-size: 13px;
+  }
+  #kpis b {
+    font-size: clamp(24px, 8.4cqw, 48px);
+    margin: 6px 0;
+  }
+  #kpis small,
+  #kpis span {
+    font-size: 12px;
+  }
+  #kpis small {
+    display: block;
+    min-height: 36px;
+  }
+  #decision {
+    padding: 15px 16px;
+    font-size: 15px;
+    margin-top: 12px;
+  }
+  .board td,
+  .board th {
+    font-size: clamp(10px, 3cqw, 14px);
+    padding: 10px 2px;
+  }
+  .board td {
+    white-space: nowrap;
+  }
+  #view .tool summary {
+    font-size: 13px;
+  }
+  .lab .kicker {
+    letter-spacing: 0.03em;
+  }
+  .files {
+    gap: 6px 16px;
+  }
+  .lab .tool summary:after {
+    top: 17px;
+  }
+}\n@container content (max-width:850px){
+  .cases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero h1 {
+    font-size: min(19.2cqw, 118px);
+  }
+}\n@container content (max-width:370px){
+  .detail th,
+  .detail td,
+  .mock td,
+  .mock th {
+    font-size: 11px;
+  }
+  .cases .stat {
+    font-size: 44px;
+  }
+  .bar {
+    gap: 4px;
+  }
+  .hero h1 {
+    margin-top: 22px;
+  }
+}\n@container content (max-width:650px){
+  .outreach .steps {grid-template-columns: repeat(2, 1fr)}
+  .steps button {padding: 10px 8px; font-size: 14px}
+}\n@container content (max-width:680px){
+  .practice {grid-template-columns:1fr;gap:18px}
+  .toolline {font-size:14px}
+  .privacy {padding-left:15px}
+}\n@container content (max-width:850px){.hero .identity{max-width:530px;margin:20px 0 16px}}
+ @container content (max-width:900px){
+ .hero.wrap{grid-template-columns:1fr;gap:32px}
+ .hero.wrap .identity{max-width:540px}
+ .hero.wrap .lead{max-width:62ch}
+ }
+ @container content (min-width:901px) and (max-width:1100px){
+ .hero.wrap{gap:4%;grid-template-columns:48% 48%;width:92%}
+ .hero.wrap .actions{gap:10px;font-size:13px}
+ .hero.wrap .btn{padding:0 10px;gap:5px}
+ .hero.wrap .lead{font-size:16px}
+ #spot{padding:22px}
+ #spot h2{font-size:32px}
+ #months button{font-size:11px}
+ }
+ @media(max-width:760px){:root{--rail:clamp(135px,28vw,175px)}#menu{padding:15px 7px}#menu a{font-size:13px;padding:8px 6px}#menu .branch>div{margin-left:6px;padding-left:4px}#menu .branch>div a{font-size:12px;padding:8px 4px}}
+ @media(max-width:480px){:root{--rail:32vw}#menu{padding-inline:4px}#menu .branch>div a{font-size:11.5px}}
+ @container content (max-width:560px){
+ .wrap .detail table,.lab #view table,.lab .roles,.lab .board aside,.lab .bridge,.wrap .grades,.wrap .outreach{display:block;overflow-x:auto;max-width:100%}
+ .lab .roles{display:flex;flex-wrap:wrap}
+ .wrap .grades>div,.wrap .flow{flex-wrap:wrap}
+ #recommendation h2,.wrap h2,html:lang(zh) .wrap h2{font-size:clamp(22px,7cqw,34px)}
+ .wrap .stat{font-size:clamp(28px,10cqw,48px)}
+ .wrap .mail{font-size:clamp(15px,4.8cqw,26px)}
+ .hero.wrap .actions,.wrap .actions{flex-wrap:wrap}
+ .hero.wrap .btn{padding:0 9px;min-width:0}
+ .wrap summary{padding-right:25px}
+ .wrap .kicker{white-space:normal}
+ }
+ @container content (max-width:365px){
+ #spot{padding:15px 10px}#spot h2{font-size:23px}
+ #months button{font-size:0;height:105px}#months button span{width:85%}
+ .wrap .labshortcut{font-size:14px}
+ .wrap .filters{gap:6px 12px}
+ .wrap .job h3,.wrap .tool h3,.wrap .cases h3{font-size:20px}
+ .wrap .tool summary{display:block}.wrap .tool summary span{display:block}
+ .wrap .board aside{padding:12px}
+ .wrap .lab h1,.lab.wrap h1{font-size:34px}
+ .wrap .status,.wrap p,.hero.wrap .lead{font-size:14px}
+ .wrap .btn{width:100%}
+ .wrap .fine,.wrap .grades>div{flex-wrap:wrap}
+ .hero.wrap .actions .link{margin:0}
+ .wrap .bars,.wrap .feature,.wrap .mock,.wrap .results{overflow:auto}
+ }
+}
+@media(prefers-reduced-motion:reduce){main,footer,#menu,.docked #menu{transition:none}}

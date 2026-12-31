@@ -10,23 +10,27 @@ function directory(){
  group(anchor("about"),about,[[anchor("experience"),experience],[jump("automation"),ai],[anchor("recognition"),awards],[home||page==="cv"?"#recommendation":anchor("recommendation"),say("Recommendation","推荐信")]])+
  item(page==="cv"?"#cv":route("cv"),contact);
  return `<header><div class="wrap bar"><button type="button" id="toggle" aria-controls="menu" aria-expanded="false" aria-label="${say('Contents','目录')}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M9 3v18M5 8h1M5 12h1"/></svg><span>${say("Contents","目录")}</span></button><a class="logo" href="${route()}"><img src="${prefix}mark.svg" width="30" height="30" alt="">Ayla Shao</a><div class="langs">${langs.map((l,i)=>`<a lang="${l}" data-lang="${l}" href="${route(home?"":page,l)}" aria-current="${lang===l}">${["EN","中"][i]}</a>`).join("")}</div></div></header>
- <div id="shade" hidden></div><nav id="menu" aria-label="${say('Contents','目录')}" hidden>${tree}</nav>`;
+ <nav id="menu" aria-label="${say('Contents','目录')}" hidden>${tree}</nav>`;
 }
 function directoryEvents(){
- const toggle=document.querySelector("#toggle"),nav=document.querySelector("#menu"),shade=document.querySelector("#shade"),wide=matchMedia("(min-width:1250px)");
- function set(open){
-  nav.hidden=!open;shade.hidden=wide.matches||!open;
-  document.body.classList.toggle("docked",wide.matches&&open);
-  document.body.classList.toggle("drawer",!shade.hidden);
-  for(const node of document.querySelectorAll("main,footer"))node.inert=!shade.hidden;
+ const toggle=document.querySelector("#toggle"),nav=document.querySelector("#menu");
+ function set(open,save=false){
+  document.body.classList.toggle("docked",open);
+  nav.inert=!open;
+  nav.setAttribute("aria-hidden",String(!open));
   toggle.setAttribute("aria-expanded",String(open));
+  if(save)try{localStorage.setItem("ayla-outline",open?"open":"closed")}catch{}
  }
- function init(){let show=true;try{show=localStorage.getItem("ayla-outline")!=="closed"}catch{}set(wide.matches&&show)}
- init();wide.addEventListener("change",init);
- toggle.onclick=()=>{set(nav.hidden);if(wide.matches){try{localStorage.setItem("ayla-outline",nav.hidden?"closed":"open")}catch{}}else if(!nav.hidden)nav.querySelector("a").focus()};
- shade.onclick=()=>{set(false);toggle.focus()};
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!nav.hidden&&!document.querySelector("dialog[open]"))shade.click()});
- nav.onclick=e=>{if(e.target.closest("a")&&!wide.matches)set(false)};
+ let preference;
+ try{preference=localStorage.getItem("ayla-outline")}catch{}
+ set(preference?preference==="open":innerWidth>=1210);
+ nav.hidden=false;
+ toggle.onclick=()=>set(nav.inert,true);
+ document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!nav.inert&&!document.querySelector("dialog[open]")){
+   set(false,true);toggle.focus();
+  }
+ });
  const anchors=[...nav.querySelectorAll('a[href^="#"]')].map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(x=>x[1]);
  let last=null;
  function mark(){
@@ -79,7 +83,7 @@ function sheet(data){
    if(col==="B"&&[15,26,36].includes(r)){cell.colSpan=columns.length;cell.textContent=raw;break}
    if(raw===null&&!formula)continue;
    let value=raw??"";
-   if(r===7&&typeof raw==="string")value=raw.slice(0,7);
+   if(r===7&&typeof raw==="string"&&raw.includes("T00:"))value=raw.slice(0,7);
    if(typeof raw==="number"){
     const pct=[10,13,16,17,18,19,20,21,22,23].includes(r)||(r>=38&&col==="E");
     value=pct?+(raw*100).toFixed(3)+"%":raw.toLocaleString("en-US",{maximumFractionDigits:5});
