@@ -2,7 +2,7 @@ const page = document.body.dataset.page,
   home = page === "home",
   prefix = document.body.dataset.root,
   offline = location.protocol === "file:";
-const langs = ["en", "fr", "zh"];
+const langs = ["en", "zh"];
 let lang = document.documentElement.lang,
   params = new URLSearchParams(location.search);
 if (!home) {
@@ -10,14 +10,14 @@ if (!home) {
   try {
     saved = localStorage.getItem("ayla-language");
   } catch {}
-  lang = [params.get("lang"), location.hash.slice(1), saved, "en"].find((k) =>
+  lang = [params.get("lang"), location.hash.slice(1), saved, "en"].map(k => k === "fr" ? "en" : k).find((k) =>
     langs.includes(k),
   );
 }
 try {
   localStorage.setItem("ayla-language", lang);
 } catch {}
-const t = (s) => s.split("|")[langs.indexOf(lang)] ?? s.split("|")[0];
+const t = (s) => s.split("|")[lang === "zh" ? 2 : 0] ?? s.split("|")[0];
 const route = (key = "", l = lang, hash = "") => {
   let dir = key ? key + "/" : l === "en" ? "" : l + "/";
   return (
@@ -110,7 +110,7 @@ function nav() {
     [anchor("recognition"), awards],
     [route("cv"), contact],
   ];
-  return `<header><div class="wrap bar"><a class="logo" href="${route()}"><img src="${prefix}mark.svg" width="31" height="31" alt="">Ayla Shao</a><nav id="menu">${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join("")}</nav><div class="langs">${langs.map((l, i) => `<a lang="${l}" data-lang="${l}" href="${route(home ? "" : page, l)}" aria-current="${lang === l}">${["EN", "FR", "中"][i]}</a>`).join("")}</div><button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div></header>`;
+  return `<header><div class="wrap bar"><a class="logo" href="${route()}"><img src="${prefix}mark.svg" width="31" height="31" alt="">Ayla Shao</a><nav id="menu">${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join("")}</nav><div class="langs">${langs.map((l, i) => `<a lang="${l}" data-lang="${l}" href="${route(home ? "" : page, l)}" aria-current="${lang === l}">${["EN", "中"][i]}</a>`).join("")}</div><button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div></header>`;
 }
 function hero() {
   return `<section class="hero wrap" id="home"><div><div class="kicker">${focus}</div><div class="identity"><img width="241" height="241" src="${prefix}ayla.jpg" alt="${t('Portrait of Ayla Shao|Portrait d’Ayla Shao|邵晴个人照')}"><h1>Ayla <em>Shao</em></h1></div><p class="lead">${bio}</p>
@@ -203,7 +203,7 @@ function footer() {
   return `<footer id="contact"><div class="wrap"><h2>${contact}</h2><a class="mail" href="mailto:${email}">${email} ↗</a><div class="actions">${cvbutton}<a class="link" href="${route("cv")}">${t("All CVs|Tous les CV|所有简历")} →</a>${connect}<a class="link" href="${github}">GitHub ↗</a></div><div class="fine">© 2026 Ayla Shao <a href="#top">${t("Back to top|Haut de page|回到顶部")} ↑</a></div></div></footer>`;
 }
 function cv() {
-  return `<section class="wrap block"><h1>${contact}</h1><p class="lead">${start}<br>${terms}</p><div class="cvgrid">${langs.map((l, i) => `<div><h3>${["English", "Français", "中文"][i]}</h3><div class="actions"><a href="${file("Ayla-Shao-" + l.toUpperCase() + ".pdf")}" class="link">PDF ↗</a>${caseLink("Ayla-Shao-" + l.toUpperCase() + ".pdf", dl)}</div></div>`).join("")}</div><p>${skills}</p><div class="actions"><a class="link" href="mailto:${email}">${email} ↗</a>${connect}</div></section>`;
+  return `<section class="wrap block"><h1>${contact}</h1><p class="lead">${start}<br>${terms}</p><div class="cvgrid">${langs.map((l, i) => `<div><h3>${["English", "中文"][i]}</h3><div class="actions"><a href="${file("Ayla-Shao-" + l.toUpperCase() + ".pdf")}" class="link">PDF ↗</a>${caseLink("Ayla-Shao-" + l.toUpperCase() + ".pdf", dl)}</div></div>`).join("")}</div><p>${skills}</p><div class="actions"><a class="link" href="mailto:${email}">${email} ↗</a>${connect}</div></section>`;
 }
 function danone() {
   return `<div class="research" id="danone"><div class="kicker">${t("Public accounts · FY 2025|Comptes publiés · 2025|公开财报 · 2025 财年")}</div><h3>${t("Danone grew on a like-for-like basis. Why did reported sales fall?|Pourquoi les ventes publiées de Danone ont-elles reculé malgré la croissance en données comparables ?|达能同口径销售增长，为什么报表收入却下降？")}</h3>

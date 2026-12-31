@@ -512,7 +512,7 @@ pre {
   letter-spacing: 0;
 }
 .cvgrid {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 52px 0;
 }
 .cvgrid > div {
