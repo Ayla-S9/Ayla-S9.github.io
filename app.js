@@ -56,9 +56,7 @@ const start = t(
 const terms = t(
   "France · Full-time · Convention de stage available|France · Temps plein · Convention de stage possible|法国 · 全职 · 可提供学校实习协议（Convention de stage）",
 );
-const bio = t(
-  "I study corporate finance in SKEMA Business School’s Global BBA. My work spans cross-border M&A research, business development and retail cost analysis.|Étudiante en Global BBA à SKEMA Business School, j’ai travaillé sur des projets de fusions-acquisitions transfrontalières, de prospection en Europe et d’analyse des coûts dans la distribution.|我在法国 SKEMA 商学院攻读 Global BBA，主修公司金融。曾参与跨境并购研究、欧洲市场拓展和零售成本分析。",
-);
+const bio = say("I spent 4 years at Groupe Beaumanoir tracking costs and margins on about €1M in orders a year. I now study corporate finance at SKEMA Business School and work in European business development at QualiTaTi. For my SKEMA Capstone, I’m working on Brio’s go-to-market strategy.","我在 Groupe Beaumanoir 做了 4 年零售成本分析，跟踪每年约 100 万欧元订单的成本和利润率。现在我在法国 SKEMA 商学院主修公司金融，同时在 QualiTaTi 做欧洲市场拓展。我的毕业咨询项目是为 Brio 制定市场进入策略。");
 const dl = t("Download CV|Télécharger le CV|下载简历");
 const down =
   '<svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.4"><path d="M8 1v10m-4-4 4 4 4-4M2 11v3h12v-3"/></svg>';
@@ -69,7 +67,7 @@ const jobs = [
   [
     "11.2026 — " + t("Present|Aujourd’hui|至今"),
     "QualiTaTi",
-    "European business development intern|Stagiaire en développement commercial, Europe|欧洲市场拓展实习生",
+    "Overseas Business Development Intern · Europe|Stagiaire en développement commercial, Europe|欧洲市场拓展实习生",
     "I built a private web app to manage 150+ European prospects. I designed the sales funnel, set follow-up dates and tracked replies and demos. I review each personalized cold email before the system sends it on schedule.|J’ai créé une application web privée pour gérer plus de 150 prospects en Europe. J’ai défini les étapes de prospection et suivi les relances, les réponses et les démos. Je valide chaque e-mail personnalisé avant son envoi automatique à la date prévue.|我为自己搭建了 QualiTaTi 专属销售工作台，管理 150 多条欧洲潜客线索。我设计了从首触到演示的销售漏斗，设置跟进日期，跟踪有效回复和演示进度。个性化开发邮件经我逐封审核后，由系统按计划自动发送。",
   ],
   [
